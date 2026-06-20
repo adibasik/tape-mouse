@@ -1,0 +1,11 @@
+{
+	"required": true,
+	"package": "fun.adibasik.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"client": [
+		"KeyMappingAccessor"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}
