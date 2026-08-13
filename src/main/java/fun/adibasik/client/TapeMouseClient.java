@@ -14,7 +14,8 @@ import net.fabricmc.fabric.api.client.command.v2.ClientCommandManager;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.KeyMapping;
@@ -47,7 +48,10 @@ public class TapeMouseClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
 		ClientTickEvents.START_CLIENT_TICK.register(this::onClientTick);
-		HudRenderCallback.EVENT.register(this::onHudRender);
+		// Drawn on top of the regular HUD but underneath the chat, and inherits the
+		// vanilla "hide GUI" (F1) condition from the element it is attached to.
+		HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT,
+				TapeMouse.id("overlay"), this::onHudRender);
 		ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) ->
 				dispatcher.register(ClientCommandManager.literal("tapemouse")
 						.executes(ctx -> {
