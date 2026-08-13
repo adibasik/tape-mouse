@@ -3,7 +3,7 @@
 	"id": "tape-mouse",
 	"version": "${version}",
 	"name": "TapeMouse",
-	"description": "Tape down any vanilla keybinding so it keeps firing while you are away from the keyboard (AFK farming, auto-mining, auto-boat, etc.). Controlled entirely through the /tapemouse command. A Fabric 1.21.4 port of dries007's TapeMouse.",
+	"description": "Tape down any vanilla keybinding so it keeps firing while you are away from the keyboard (AFK farming, auto-mining, auto-boat, etc.). Controlled entirely through the /tapemouse command. A Fabric 1.21.11 port of dries007's TapeMouse.",
 	"authors": [
 		"adibasik"
 	],
@@ -30,7 +30,7 @@
 	],
 	"depends": {
 		"fabricloader": ">=0.19.3",
-		"minecraft": "~1.21.4",
+		"minecraft": "~1.21.11",
 		"java": ">=21",
 		"fabric-api": "*"
 	}
